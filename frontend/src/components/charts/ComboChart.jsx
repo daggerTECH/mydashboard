@@ -1,12 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { Chart, COLORS, tooltipBase, hexToRgba, compactNumber } from '../../lib/chartTheme.js';
+import { currencySymbol } from '../../lib/format.js';
 
 /**
- * Two bar series (left $ axis) plus one line series (right % axis, e.g. ACOS).
+ * Two bar series (left currency axis) plus one line series (right % axis, e.g. ACOS).
  * barDatasets: [{ label, data, color }]
  * lineDataset: { label, data, color } — values are fractions (0.25 = 25%), null-safe
  */
-export default function ComboChart({ labels, barDatasets, lineDataset, height = 320 }) {
+export default function ComboChart({ labels, barDatasets, lineDataset, height = 320, currency = 'USD' }) {
   const canvasRef = useRef(null);
   const chartRef = useRef(null);
 
@@ -56,14 +57,14 @@ export default function ComboChart({ labels, barDatasets, lineDataset, height = 
                 if (item.dataset.yAxisID === 'y1') {
                   return item.raw == null ? ` ${item.dataset.label}: —` : ` ${item.dataset.label}: ${(item.raw * 100).toFixed(1)}%`;
                 }
-                return ` ${item.dataset.label}: $${item.formattedValue}`;
+                return ` ${item.dataset.label}: ${currencySymbol(currency)}${item.formattedValue}`;
               },
             },
           },
         },
         scales: {
           x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 10 } },
-          y: { position: 'left', grid: { color: COLORS.grid }, ticks: { callback: (v) => '$' + compactNumber(v) } },
+          y: { position: 'left', grid: { color: COLORS.grid }, ticks: { callback: (v) => currencySymbol(currency) + compactNumber(v) } },
           y1: {
             position: 'right',
             grid: { display: false },
@@ -74,7 +75,7 @@ export default function ComboChart({ labels, barDatasets, lineDataset, height = 
     });
     return () => chartRef.current?.destroy();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [JSON.stringify(labels), JSON.stringify(barDatasets), JSON.stringify(lineDataset)]);
+  }, [JSON.stringify(labels), JSON.stringify(barDatasets), JSON.stringify(lineDataset), currency]);
 
   return (
     <div className="chart-wrap" style={{ height }}>

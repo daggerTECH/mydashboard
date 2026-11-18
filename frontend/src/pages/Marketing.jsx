@@ -10,7 +10,7 @@ import { EmptyState, ErrorState, KpiSkeletonGrid, TableSkeletonRows } from '../c
 
 const CHANNEL_OPTIONS = [
   '', 'Google Ads', 'Google Organic', 'Other Organic Search', 'Paid Social',
-  'Organic Social', 'Email', 'AI Assistants', 'Referral', 'Direct', 'Mobile App', 'Admin / Manual', 'Unknown',
+  'Organic Social', 'X', 'Amazon', 'Email', 'AI Assistants', 'Referral', 'Direct', 'Mobile App', 'Admin / Manual', 'Unknown',
 ];
 
 function pct(v) { return v == null ? '—' : (v * 100).toFixed(1) + '%'; }
@@ -214,6 +214,7 @@ export default function Marketing() {
               { label: 'Google Ads revenue (store)', data: trend.revenue, color: COLORS.mint },
             ]}
             lineDataset={{ label: 'ACOS (Store)', data: trend.acos, color: COLORS.amber }}
+            currency={currency}
           />
         )}
       </div>

@@ -55,7 +55,7 @@ export default function Refunds() {
           <div className="panel__header"><div className="panel__title">Refund trend</div></div>
           {trendError && <ErrorState error={trendError} heading="Chart data unavailable" />}
           {!trendError && !trend && <div className="skeleton" style={{ height: 320 }} />}
-          {trend && <LineChart labels={trend.labels} datasets={[{ label: 'Refunded', data: trend.gross, color: COLORS.red }]} />}
+          {trend && <LineChart labels={trend.labels} datasets={[{ label: 'Refunded', data: trend.gross, color: COLORS.red }]} currency={currency} />}
         </div>
         <div className="card panel">
           <div className="panel__header"><div className="panel__title">Most refunded products</div></div>

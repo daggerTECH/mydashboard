@@ -90,6 +90,7 @@ export default function Overview() {
                   { label: 'Gross sales', data: revenue.gross, color: COLORS.blue },
                   { label: 'Net sales', data: revenue.net, color: COLORS.mint },
                 ]}
+                currency={currency}
               />
               <div className="legend-toggle">
                 <label><span className="legend-swatch" style={{ background: COLORS.blue }}></span>Gross sales</label>

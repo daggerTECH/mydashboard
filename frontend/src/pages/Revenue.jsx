@@ -6,7 +6,7 @@ import { COLORS } from '../lib/chartTheme.js';
 import { ErrorState } from '../components/States.jsx';
 
 export default function Revenue() {
-  const { range, revAnalyticsGranularity, setRevAnalyticsGranularity } = useDashboard();
+  const { range, currency, revAnalyticsGranularity, setRevAnalyticsGranularity } = useDashboard();
   const [series, setSeries] = useState(null);
   const [error, setError] = useState(null);
   const [tick, setTick] = useState(0);
@@ -46,6 +46,7 @@ export default function Revenue() {
                 { label: 'Net sales', data: series.net, color: COLORS.mint },
                 { label: 'Order count', data: series.orders, color: COLORS.amber, yAxisID: 'y1', fill: false },
               ]}
+              currency={currency}
             />
             <div className="legend-toggle">
               <label><span className="legend-swatch" style={{ background: COLORS.blue }}></span>Gross sales</label>

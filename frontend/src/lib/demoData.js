@@ -39,7 +39,8 @@
   const CHANNEL_WEIGHTS = [
     ['Google Ads', 0.17], ['Google Organic', 0.20], ['Other Organic Search', 0.06],
     ['Paid Social', 0.10], ['Organic Social', 0.05], ['Email', 0.08],
-    ['AI Assistants', 0.03], ['Referral', 0.07], ['Direct', 0.16], ['Unknown', 0.08],
+    ['AI Assistants', 0.03], ['Referral', 0.07], ['Direct', 0.12],
+    ['Amazon', 0.04], ['X', 0.04], ['Unknown', 0.04],
   ];
   function pickChannel() {
     const r = rng(); let acc = 0;
@@ -69,6 +70,10 @@
         return { ...blank, sourceType: 'referral', referrer: pick(['https://partnerblog.example.com/review', 'https://healthforum.example.net/thread']) };
       case 'Direct':
         return { ...blank, sourceType: 'typein' };
+      case 'Amazon':
+        return { ...blank, sourceType: 'referral', referrer: 'https://www.amazon.com/dp/B0DEMOASIN' };
+      case 'X':
+        return { ...blank, sourceType: 'utm', source: 'x', medium: pick(['cpc', 'social']) };
       default:
         return blank; // Unknown — no attribution recorded at all
     }
@@ -409,7 +414,7 @@
         }));
         const totalGross = sum(rows.map((r) => r.gross)) || 1;
         rows.forEach((r) => { r.share = round4(r.gross / totalGross); });
-        const order = ['Google Ads', 'Google Organic', 'Other Organic Search', 'Paid Social', 'Organic Social', 'Email', 'AI Assistants', 'Referral', 'Direct', 'Mobile App', 'Admin / Manual', 'Unknown'];
+        const order = ['Google Ads', 'Google Organic', 'Other Organic Search', 'Paid Social', 'Organic Social', 'X', 'Amazon', 'Email', 'AI Assistants', 'Referral', 'Direct', 'Mobile App', 'Admin / Manual', 'Unknown'];
         rows.sort((a, b) => order.indexOf(a.channel) - order.indexOf(b.channel));
         return ok(rows);
       }
