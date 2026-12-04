@@ -1,3 +1,4 @@
+import PrivacyPolicy from './pages/PrivacyPolicy.jsx';
 import { useState } from 'react';
 import { DashboardProvider, useDashboard } from './context/DashboardContext.jsx';
 import { ToastProvider } from './context/ToastContext.jsx';
@@ -66,6 +67,10 @@ function DashboardShell() {
 }
 
 export default function App() {
+  if (window.location.pathname === '/privacy-policy') {
+    return <PrivacyPolicy />;
+  }
+
   return (
     <ToastProvider>
       <DashboardProvider>
