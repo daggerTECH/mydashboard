@@ -231,6 +231,7 @@ export default function Marketing() {
               <div className="filter-row">
                 <select className="select" value={campSort} onChange={(e) => setCampSort(e.target.value)}>
                   <option value="cost">Highest spend</option>
+                  <option value="store_orders">Most orders (leads)</option>
                   <option value="store_revenue">Highest store revenue</option>
                   <option value="acos_store">Highest ACOS (Store)</option>
                   <option value="roas">Highest ROAS</option>
@@ -311,7 +312,7 @@ export default function Marketing() {
                   <td className="text-muted">{r.source_type}</td>
                   <td>{r.source}</td>
                   <td>{r.medium}</td>
-                  <td className="text-muted" style={{ maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis' }} title={r.campaign}>{r.campaign}</td>
+                  <td className="text-muted" style={{ maxWidth: 260, overflow: 'hidden', textOverflow: 'ellipsis' }} title={r.campaign}>{r.campaign}</td>
                   <td className="text-muted" style={{ maxWidth: 200, overflow: 'hidden', textOverflow: 'ellipsis' }} title={r.referrer}>{r.referrer}</td>
                   <td><span className="cell-primary">{r.channel}</span></td>
                   <td className="cell-mono">{fmtInt(r.orders)}</td>
