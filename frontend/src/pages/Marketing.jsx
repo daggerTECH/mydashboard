@@ -51,6 +51,14 @@ export default function Marketing() {
   const [attrChannel, setAttrChannel] = useState('');
   const attrPerPage = 20;
   const searchTimer = useRef(null);
+  const attrSectionRef = useRef(null);
+
+  function jumpToOrders(campaignName) {
+    setAttrSearchInput(campaignName);
+    setAttrSearch(campaignName.trim());
+    setAttrChannel('');
+    attrSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
   useEffect(() => {
     let cancelled = false;
@@ -231,6 +239,7 @@ export default function Marketing() {
               <div className="filter-row">
                 <select className="select" value={campSort} onChange={(e) => setCampSort(e.target.value)}>
                   <option value="cost">Highest spend</option>
+                  <option value="conversions">Most conversions</option>
                   <option value="store_orders">Most orders (leads)</option>
                   <option value="store_revenue">Highest store revenue</option>
                   <option value="acos_store">Highest ACOS (Store)</option>
@@ -244,21 +253,28 @@ export default function Marketing() {
                 <thead>
                   <tr>
                     <th>Campaign</th><th>Type</th><th>Spend</th><th>Clicks</th><th>CTR</th><th>CPC</th>
+                    <th>Conversions</th>
                     <th>Store orders</th><th>Store revenue</th><th>ACOS (Store)</th>
                     <th>Google conv. value</th><th>ACOS (Google)</th><th>ROAS</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {!campRows && <TableSkeletonRows cols={12} rows={5} />}
-                  {campRows && campAvailable && campRows.length === 0 && <tr><td colSpan={12}><EmptyState message="No campaign data found for the selected period." /></td></tr>}
+                  {!campRows && <TableSkeletonRows cols={13} rows={5} />}
+                  {campRows && campAvailable && campRows.length === 0 && <tr><td colSpan={13}><EmptyState message="No campaign data found for the selected period." /></td></tr>}
                   {campRows && campAvailable && campRows.map((r) => (
-                    <tr key={r.campaign_id}>
+                    <tr
+                      key={r.campaign_id}
+                      onClick={() => r.matched && jumpToOrders(r.campaign_name)}
+                      style={{ cursor: r.matched ? 'pointer' : 'default' }}
+                      title={r.matched ? 'Click to see the orders behind this campaign' : undefined}
+                    >
                       <td className="cell-primary">{r.campaign_name}{!r.matched && <span className="text-muted" style={{ fontSize: 11 }}> (unmatched)</span>}</td>
                       <td className="text-muted">{r.campaign_type}</td>
                       <td className="cell-mono">{fmtMoney(r.cost, currency)}</td>
                       <td className="cell-mono">{fmtInt(r.clicks)}</td>
                       <td className="cell-mono">{pct(r.ctr)}</td>
                       <td className="cell-mono">{r.cpc != null ? fmtMoney(r.cpc, currency) : '—'}</td>
+                      <td className="cell-mono">{r.conversions != null ? r.conversions.toFixed(1) : '—'}</td>
                       <td className="cell-mono">{fmtInt(r.store_orders)}</td>
                       <td className="cell-mono">{r.store_orders ? fmtMoney(r.store_revenue, currency) : '—'}</td>
                       <td className="cell-mono">{pct(r.acos_store)}</td>
@@ -287,7 +303,7 @@ export default function Marketing() {
         <h3>Attribution detail</h3>
         <span className="hint">{attrRows ? `${(pctUnknown * 100).toFixed(1)}% of orders had no attribution data` : 'Raw source / medium / campaign / referrer combinations'}</span>
       </div>
-      <div className="card table-card">
+      <div className="card table-card" ref={attrSectionRef}>
         <div className="table-toolbar">
           <div className="search-box">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="7" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
